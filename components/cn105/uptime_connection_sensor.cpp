@@ -43,7 +43,11 @@ namespace esphome {
             this->update();
         }
 
-        std::string HpUpTimeConnectionSensor::unique_id() { return get_mac_address() + "-uptime-hp_connection"; }
+        std::string HpUpTimeConnectionSensor::unique_id() {
+            char mac[13];
+            get_mac_address_into_buffer(mac);
+            return std::string(mac, 12) + "-uptime-hp_connection";
+        }
         void HpUpTimeConnectionSensor::dump_config() { LOG_SENSOR("", "Uptime Connection Sensor", this); }
 
     }  // namespace cn105
